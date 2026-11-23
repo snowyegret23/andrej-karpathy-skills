@@ -24,19 +24,6 @@
           }
         ]
       }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"$(git rev-parse --show-cdup).codex/hooks/normalize_text_line_endings.py\"",
-            "commandWindows": "& \"$(git rev-parse --show-cdup).codex/hooks/run_python_hook.ps1\" \"$(git rev-parse --show-cdup).codex/hooks/normalize_text_line_endings.py\"",
-            "timeout": 60
-          }
-        ]
-      }
     ]
   }
 }

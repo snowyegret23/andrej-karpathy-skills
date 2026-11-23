@@ -23,6 +23,7 @@
 - Codex home: `CODEX_HOME`이 있으면 그 값을 사용하고, 없으면 사용자 기본 Codex home을 사용한다.
 - 전역 hook 스크립트: Codex home 아래 `hooks`
 - 전역 AGENTS 템플릿: Codex home 아래 `templates`
+- 전역 삭제 지침은 `AGENTS.override.md`가 비어 있지 않으면 그 파일에 병합하고, 그 외에는 Codex home의 `AGENTS.md`에 병합한다.
 - 전역 hook 설정: Codex home의 `hooks.json`
 
 ## 설치 절차
@@ -33,11 +34,10 @@
 ```text
 .codex/hooks/ensure_agents.py
 .codex/hooks/karpathy_context.py
-.codex/hooks/normalize_text_line_endings.py
 .codex/hooks/run_python_hook.ps1
 ```
 
-3. Codex home의 `templates` 디렉터리에 `.codex\templates\AGENTS.md`를 복사한다.
+3. Codex home의 `templates` 디렉터리에 `.codex\templates\AGENTS.md`를 복사한다. `.codex\templates\global-AGENTS.md`의 삭제 규칙을 전역 지침에 한 번만 추가한다.
 4. Codex home의 `config.toml`에 `[features] hooks = false`가 명시되어 있으면 `true`로 바꾸고, 다른 설정은 보존한다.
 5. Codex home의 `hooks.json`을 읽고, 없으면 새로 만든다.
 6. 기존 hook 중 아래 script basename을 command에 포함하는 항목은 제거한다.
@@ -49,11 +49,10 @@ normalize_text_line_endings.py
 run_python_hook.ps1
 ```
 
-7. Codex home의 `hooks.json`에 아래 전역 hook을 병합한다.
+7. 제거 후 빈 matcher나 이벤트는 정리한다. 다른 훅은 보존한다. Codex home의 `hooks.json`에 아래 전역 hook을 병합한다.
 
 - `SessionStart` `startup`: `ensure_agents.py`
 - `SessionStart` `startup|resume|clear|compact`: `karpathy_context.py`
-- `PostToolUse` `.*`: `normalize_text_line_endings.py`
 
 각 hook의 `command`는 비-Windows용 Python 명령과 Codex home에 복사한 script의 해석된 경로를 사용한다. Windows용 `commandWindows`는 PowerShell 호출 연산자(`&`)로 전역 `run_python_hook.ps1`과 대상 Python script의 해석된 경로를 호출한다. 실행기는 Store 별칭을 제외하고 실제 Python을 동적으로 찾으므로 사용자명, 설치 경로, Python 버전을 하드코딩하지 않는다. 필요하면 `KARPATHY_PYTHON` 환경 변수로 `python.exe`를 지정한다. repo-local `.codex\hooks.json`은 명령 경로가 저장소 기준이므로 전역 `hooks.json`에 그대로 복사하지 않는다.
 
@@ -76,8 +75,6 @@ git diff --check
 
 임시 Git 저장소를 만들고 전역 `ensure_agents.py`를 실행해 `AGENTS.md`가 생성되는지 확인한다. 이 저장소 자체에서는 루트 `AGENTS.md`가 생성되지 않아야 한다.
 
-CSV 파일은 줄끝 정규화 hook의 대상이 아니어야 한다. quoted field 안의 LF가 보존되는지 간단한 샘플로 확인한다.
-디렉터리 경로만 전달한 `PostToolUse` payload는 하위 파일을 정규화하지 않고, 개별 텍스트 파일 경로를 전달한 payload만 해당 파일을 정규화하는지 확인한다.
 
 ## 완료 보고
 

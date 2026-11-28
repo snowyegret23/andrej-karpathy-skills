@@ -1,4 +1,4 @@
 interface:
   display_name: "Karpathy Guidelines"
-  short_description: "Korean coding guidelines for reducing agent mistakes"
-  default_prompt: "Use $karpathy-guidelines when writing, reviewing, debugging, or refactoring code in this task."
+  short_description: "Korean guidelines for code and user-facing docs"
+  default_prompt: "Use $karpathy-guidelines when writing, reviewing, debugging, or refactoring code, or editing user-facing documentation."

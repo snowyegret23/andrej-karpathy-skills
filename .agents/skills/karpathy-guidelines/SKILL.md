@@ -1,6 +1,6 @@
 ---
 name: karpathy-guidelines
-description: Coding behavior guidelines for Codex. Use when writing, reviewing, debugging, or refactoring code; apply think-before-coding, simplicity-first, surgical changes, and goal-driven verification to avoid hidden assumptions, overengineering, unrelated edits, and unverified work.
+description: Coding behavior guidelines for Codex. Use when writing, reviewing, debugging, or refactoring code, or writing or editing user-facing README, Markdown, or plain-text documentation; apply think-before-coding, simplicity-first, surgical changes, and goal-driven verification to avoid hidden assumptions, overengineering, unrelated edits, and unverified work.
 ---
 
 # Karpathy Guidelines
@@ -22,7 +22,6 @@ LLM 코딩 작업에서 자주 생기는 실패 패턴을 줄이기 위한 Codex
 - 숙련된 엔지니어가 "과하다"고 볼 코드라면 줄인다.
 - 명확한 요청은 별도 계획 문서나 승인 단계 없이 바로 수행한다.
 - 사용자가 명시하지 않으면 계획/명세 문서, 새 테스트 파일, worktree, subagent를 생성하지 않는다.
-- 배포용 `README.md`에는 내부 작업 범위, 제외한 원본/산출물, Git에 올리지 않는 파일 목록 같은 AI용 설명을 길게 쓰지 않는다. 그런 맥락은 필요하면 AI가 읽는 내부 `.md`에만 둔다.
 - 새 코드에는 불필요한 주석, 모듈 docstring, 함수 docstring을 넣지 않는다.
 - `#!/usr/bin/env python3` 같은 shebang은 실행 파일로 직접 호출해야 할 때만 넣는다.
 - `from __future__ import annotations`는 현재 지원 Python 버전이나 실제 타입 평가 문제 때문에 필요할 때만 넣는다.
@@ -87,3 +86,15 @@ print("hello")
 - 숨김·읽기 전용 속성 때문에 실패하면 해당 대상의 필요한 속성만 해제한 뒤 `-Force` 없이 재시도한다.
 - 속성 문제와 ACL 권한 오류·도구 정책 차단을 구분한다. ACL이나 소유권을 변경하거나 다른 셸·API로 정책 차단을 우회하지 않는다.
 - 삭제 후 `Test-Path -LiteralPath`로 실제 삭제 여부를 확인하고, 남은 항목이 있으면 함께 보고한다.
+
+## 7. 사용자용 문서는 필요한 내용만
+
+- `README`, `.md`, `.txt` 등 사용자용 문서에는 독자가 설치·사용·판단하거나 문제를 해결하는 데 필요한 내용을 남긴다. 문장을 빼도 독자의 판단이나 다음 행동이 달라지지 않으면 생략한다.
+- 당연한 미포함 항목, 반복 설명, 작업 과정, 내부 경로·테스트 로그·Git 제외 목록은 사용자용 문서에 나열하지 않는다. 인계나 재현에 필요하면 내부 문서에만 기록한다.
+- 필요한 설치 조건, 호환 범위, 데이터 손실 위험, 필수 고지는 생략하지 않는다. 제한을 알려야 한다면 독자가 취할 행동을 함께 쓴다.
+
+예시:
+
+- 번역 패치에서 “이 패치에는 원작의 텍스트가 들어가 있지 않습니다”는 생략한다. 패치를 적용하려면 특정 버전이 필요한 경우에는 “원본 게임 v1.3에 적용하세요”라고 쓴다.
+- “작업 중 생성한 임시 파일은 배포에 포함되지 않습니다”는 생략한다. 사용자가 받아야 할 파일이 있다면 “`patch.zip`을 받아 압축을 푸세요”라고 쓴다.
+- “이 도구는 관리자 권한을 요구하지 않습니다”는 일반 실행만으로 충분하고 권한 관련 안내가 필요 없으면 생략한다. 기존 파일을 덮어쓴다면 “실행 전에 저장 파일을 백업하세요”는 남긴다.
